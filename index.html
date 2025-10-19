@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti </title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+
+
+<style>
+    body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom right, #ffe6f0, #e3f2fd);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 2rem;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    color: #d81b60;
+    text-align: center;
+    margin-bottom: 2rem;
+    transition: opacity 0.5s;
+    font-size: 2rem;
+  }
+
+  .cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 3.5rem;
+    justify-items: center;
+    transition: all 0.6s ease;
+    max-width: 900px;
+  }
+
+  .card {
+    width: 260px;
+    height: 340px;
+    perspective: 1000px;
+    transition: all 0.6s ease;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+  }
+
+  .card.flipped .card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    backface-visibility: hidden;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem;
+  }
+
+  .card-front {
+    background: linear-gradient(135deg, #f8bbd0, #e1bee7, #bbdefb);
+    color: #fff;
+    font-size: 1.2rem;
+  }
+
+  .card-back {
+    transform: rotateY(180deg);
+    color: #444;
+    overflow-y: auto;
+  }
+
+  button, a.whatsapp-link {
+    background: #f06292;
+    color: white;
+    border: none;
+    padding: 0.7rem 1.3rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 0.6rem;
+    transition: all 0.3s;
+    user-select: none;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  /* 🌈 Color de los nombres */
+  .whatsapp-link span {
+    color: #9c27b0; /* 💜 Cambia a azul con #1976d2 si lo prefieres */
+    font-weight: 600;
+  }
+
+  button:hover, a.whatsapp-link:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+  }
+
+  .bear {
+    font-size: 2.5rem;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  ul {
+    text-align: left;
+    padding-left: 1rem;
+  }
+
+  footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #777;
+  }
+
+  .focused {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1.3);
+    z-index: 10;
+  }
+
+  .cards-container.focus-mode .card:not(.focused) {
+    filter: blur(3px);
+    opacity: 0.3;
+    pointer-events: none;
+    transform: scale(0.8);
+  }
+
+  .focus-mode h1 {
+    opacity: 0.3;
+  }
+
+  @media (max-width: 700px) {
+    .cards-container {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .card {
+      width: 85vw;
+      max-width: 260px;
+      height: 280px;
+    }
+
+    .focused {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Cartitas para Ti </h1>
+
+<div class="cards-container">
+
+  <!-- Carta 1 -->
+  <div class="card" onclick="focusCard(this)">
+    <div class="card-inner">
+      <div class="card-front">
+        📝<br><strong>Carta para ti</strong>
+      </div>
+      <div class="card-back" onclick="event.stopPropagation()">
+        <p id="letter-msg">A veces los días pesan, pero quiero que sepas que no estás sola </p>
+        <button onclick="cambiarCarta(event)">Ver otro mensaje</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carta 2 -->
+  <div class="card" onclick="focusCard(this)">
+    <div class="card-inner">
+      <div class="card-front">
+        💌<br><strong>Recordatorios</strong>
+      </div>
+      <div class="card-back" onclick="event.stopPropagation()">
+        <ul>
+          <li>Tu vida tiene un valor enorme, aunque a veces no lo veas.</li>
+          <li>No tienes que estar bien todo el tiempo.</li>
+          <li>Te quiero tal y como eres, sin máscaras.</li>
+          <li>Siempre hay alguien que se alegra de tenerte cerca.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carta 3 -->
+  <div class="card" onclick="focusCard(this)">
+    <div class="card-inner">
+      <div class="card-front">
+        🧸<br><strong>Respira</strong>
+      </div>
+      <div class="card-back" onclick="event.stopPropagation()">
+        <div id="breathe-msg">Toma aire... suéltalo despacio. Todo va a estar bien.</div>
+        <button onclick="respirar(event)">Inhalar / Exhalar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carta 4 -->
+  <div class="card" onclick="focusCard(this)">
+    <div class="card-inner">
+      <div class="card-front">
+        🤍<br><strong>Si te sientes sola</strong>
+      </div>
+      <div class="card-back" onclick="event.stopPropagation()">
+        <p id="hug-msg">Aquí estoy, aunque sea con palabras. Te mando un abrazo gigante por esta pantallita.</p>
+        <button onclick="mostrarAbrazo(event)">Otro abrazo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carta 5 (Contacto) -->
+  <div class="card contacto" onclick="focusCard(this)">
+    <div class="card-inner">
+      <div class="card-front">
+        ☎️<br><strong>Hablar con alguien</strong>
+      </div>
+      <div class="card-back" onclick="event.stopPropagation()">
+        <p>A veces hablar ayuda <br> Puedes escribir a alguno de estos amigos:</p>
+        <a class="whatsapp-link" href="https://wa.me/5215525338668?text=Hola%2C%20me%20siento%20mal%20y%20quiero%20hablar%20un%20momento%20" target="_blank">📞 Eduardo</a>
+        <a class="whatsapp-link" href="https://wa.me/5215515068293?text=Hola%2C%20me%20siento%20mal%20y%20quiero%20hablar%20un%20momento%20" target="_blank">📞 Majo</a>
+        <a class="whatsapp-link" href="https://wa.me/5215513728238?text=Hola%2C%20me%20siento%20mal%20y%20quiero%20hablar%20un%20momento%20" target="_blank">📞 Dulce</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+<script>
+  const container = document.querySelector('.cards-container');
+
+  function focusCard(card) {
+    if (container.classList.contains('focus-mode')) return;
+    container.classList.add('focus-mode');
+    card.classList.add('focused');
+    card.classList.add('flipped');
+    document.addEventListener('click', handleOutsideClick);
+  }
+
+  function handleOutsideClick(event) {
+    const focusedCard = document.querySelector('.card.focused');
+    if (focusedCard && !focusedCard.contains(event.target)) {
+      volver();
+      document.removeEventListener('click', handleOutsideClick);
+    }
+  }
+
+  function volver() {
+    container.classList.remove('focus-mode');
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('focused', 'flipped'));
+  }
+
+  // Mensajes cambiantes
+  const cartas = [
+    "Sé que a veces cuesta seguir adelante, pero eres más fuerte de lo que piensas.",
+    "No importa si hoy no puedes con todo. Lo importante es que sigues intentando.",
+    "Eres una persona increíble, aunque a veces el mundo te haga dudarlo.",
+    "Si te sientes sola, recuerda que hay alguien que piensa en ti.",
+    "No tienes que ser perfecta para ser amada. Solo sé tú ",
+    "Te quiero tal y como eres mor."
+  ];
+  let cartaIndex = 0;
+  function cambiarCarta(event) {
+    event.stopPropagation();
+    cartaIndex = (cartaIndex + 1) % cartas.length;
+    document.getElementById('letter-msg').innerText = cartas[cartaIndex];
+  }
+
+  // Respirar
+  const respiraciones = [
+    "Inhala profundo... 🧸💖",
+    "Exhala suave... 🧸💗",
+    "Respira, el mundo puede esperar. 🧸💞",
+    "Toma aire, suéltalo lento... estás aquí. 🧸💓",
+    "Suelta todo lo que te pesa, respira. 🧸💕",
+    "Cada respiración es un nuevo comienzo. 🧸💘",
+    "Respira y siente el momento presente. 🧸💝"
+  ];
+  function respirar(event) {
+    event.stopPropagation();
+    const msg = document.getElementById('breathe-msg');
+    const randomMsg = respiraciones[Math.floor(Math.random() * respiraciones.length)];
+    msg.innerHTML = `<div class='bear'>🧸💗</div><p>${randomMsg}</p>`;
+  }
+
+  // Abrazos
+  const abrazos = [
+    "Aquí estoy, aunque sea con palabras. Te mando un abrazo gigante ",
+    "Cierra los ojos... imagina que te abrazo fuerte 💫",
+    "A veces no hay mucho que decir, solo: te entiendo ",
+    "Te mereces paz, cariño y muchos abrazos 🫶",
+    "No estás sola. Siempre hay alguien que te piensa 🌷",
+    "Un abrazo virtual, pero lleno de cariño mor🤗",
+
+
+  ];
+  let abrazoIndex = 0;
+  function mostrarAbrazo(event) {
+    event.stopPropagation();
+    abrazoIndex = (abrazoIndex + 1) % abrazos.length;
+    document.getElementById('hug-msg').innerText = abrazos[abrazoIndex];
+  }
+</script>
+
+</body>
+</html>
